@@ -12,12 +12,13 @@
     --ink: #1a1a1a;
     --ink-light: #3d3d3d;
     --ink-muted: #6e6e6e;
-    --bg: #f5f1eb;
+    --bg: #f3f4f6;
     --bg-card: #ffffff;
-    --bg-warm: #ece6db;
-    --accent: #8b2500;
-    --accent-hover: #a63000;
-    --rule: #d4cfc6;
+    --bg-warm: #e5e8ec;
+    --accent: #1a1a1a;
+    --accent-hover: #000000;
+    --link-line: #9aa0a8;
+    --rule: #d5d9df;
     --serif: 'Newsreader', Georgia, serif;
     --sans: 'DM Sans', -apple-system, sans-serif;
     --max-w: 1080px;
@@ -33,13 +34,20 @@
     line-height: 1.7;
   }
 
-  a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-  a:hover { color: var(--accent-hover); text-decoration: underline; }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--link-line);
+    transition: text-decoration-color 0.2s;
+  }
+  a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 
   /* ── Nav ─────────────────────────────────── */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(245,241,235,0.95);
+    background: rgba(243,244,246,0.95);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--rule);
   }
