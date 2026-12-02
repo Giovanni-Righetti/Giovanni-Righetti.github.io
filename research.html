@@ -12,16 +12,15 @@
     --ink: #1a1a1a;
     --ink-light: #3d3d3d;
     --ink-muted: #6e6e6e;
-    --bg: #ffffff;            /* page background (was parchment) */
-    --bg-card: #f5f1eb;       /* content card (was white) */
+    --bg: #f5f1eb;
+    --bg-card: #ffffff;
     --bg-warm: #ece6db;
-    --card-border: #e7e0d4;
     --accent: #8b2500;
     --accent-hover: #a63000;
     --rule: #d4cfc6;
     --serif: 'Newsreader', Georgia, serif;
     --sans: 'DM Sans', -apple-system, sans-serif;
-    --max-w: 1320px;
+    --max-w: 1080px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,9 +39,9 @@
   /* ── Nav ─────────────────────────────────── */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(255,255,255,0.95);
+    background: rgba(245,241,235,0.95);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--rule);
   }
   nav .nav-inner {
     max-width: var(--max-w); margin: 0 auto; padding: 0.9rem 2.5rem;
@@ -61,8 +60,8 @@
     max-width: var(--max-w);
     margin: 1.5rem auto;
     background: var(--bg-card);
-    border: 1px solid var(--card-border);
     border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
     padding: 3rem 3rem 2.5rem;
     min-height: calc(100vh - 8rem);
   }
@@ -122,7 +121,7 @@
     letter-spacing: 0.05em;
     line-height: 1.5;
     padding: 0.1rem 0.6rem;
-    margin-left: 1.8rem;
+    margin-left: 0.9rem;
     border-radius: 999px;
     border: 1px solid transparent;
     font-family: var(--sans);
@@ -194,7 +193,7 @@
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 700px) {
     html { font-size: 16px; }
-    .page-card { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 2rem 1.5rem; min-height: auto; }
+    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; min-height: auto; }
     nav .nav-inner { padding: 0.8rem 1.2rem; }
     nav .nav-links { gap: 1rem; }
     nav .nav-links a { font-size: 0.82rem; }
