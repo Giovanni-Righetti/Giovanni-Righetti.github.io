@@ -6,18 +6,18 @@
 <title>Teaching — Giovanni Righetti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1a1a1a;
     --ink-light: #3d3d3d;
     --ink-muted: #6e6e6e;
-    --bg: #f5f1eb;
-    --bg-card: #ffffff;
+    --bg: #ffffff;            /* page background (was parchment) */
+    --bg-card: #f5f1eb;       /* content card (was white) */
     --bg-warm: #ece6db;
+    --card-border: #e7e0d4;
     --accent: #8b2500;
     --accent-hover: #a63000;
-    --teal: #2a6f6f;
     --rule: #d4cfc6;
     --serif: 'Newsreader', Georgia, serif;
     --sans: 'DM Sans', -apple-system, sans-serif;
@@ -40,43 +40,30 @@
   /* ── Nav ─────────────────────────────────── */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(245,241,235,0.95);
+    background: rgba(255,255,255,0.95);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--card-border);
   }
   nav .nav-inner {
     max-width: var(--max-w); margin: 0 auto; padding: 0.9rem 2.5rem;
     display: flex; justify-content: center; align-items: baseline;
   }
-  nav .nav-name { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-  nav .nav-name:hover { text-decoration: none; color: var(--accent); }
   nav .nav-links { display: flex; gap: 2rem; list-style: none; }
   nav .nav-links a {
-    font-size: 0.82rem; font-weight: 500; color: var(--ink-muted);
+    font-size: 0.94rem; font-weight: 500; color: var(--ink-muted);
     text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em;
   }
   nav .nav-links a:hover { color: var(--accent); text-decoration: none; }
   nav .nav-links a.active { color: var(--accent); }
 
-  /* ── Page title (on background) ─────────── */
-  .page-title {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 2rem 3rem 0.8rem;
-    font-family: var(--serif);
-    font-size: 2.4rem;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-
   /* ── Single page card ───────────────────── */
   .page-card {
     max-width: var(--max-w);
-  margin: 1.5rem auto;
+    margin: 1.5rem auto;
     background: var(--bg-card);
+    border: 1px solid var(--card-border);
     border-radius: 10px;
     padding: 3rem 3rem 2.5rem;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
     min-height: calc(100vh - 8rem);
   }
 
@@ -98,6 +85,7 @@
     display: inline-block;
     width: 3rem;
     margin-left: -3rem;
+    font-family: var(--sans);
     font-size: 0.85rem;
     color: var(--ink-muted);
     font-weight: 500;
@@ -127,38 +115,16 @@
     margin-bottom: 0.1rem;
   }
 
-  /* ── TA item ────────────────────────────── */
-  .ta-item {
-    padding: 0.2rem 0 0.2rem 3rem;
-  }
-
-  .ta-item + .ta-item {
-    margin-top: 0.6rem;
-    padding-top: 0;
-  }
-
-  .ta-year {
+  /* ── Supervision ────────────────────────── */
+  .supervision-intro {
     font-family: var(--serif);
     font-size: 1.05rem;
     font-weight: 500;
-    color: var(--ink);
-    display: inline;
+    color: var(--ink-light);
+    margin-bottom: 0.8rem;
+    padding-left: 0;
   }
 
-  .ta-courses {
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-  }
-
-  /* ── Supervision ────────────────────────── */
-.supervision-intro {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--ink-light);
-  margin-bottom: 0.8rem;
-  padding-left: 0;
-}
   .sup-item {
     padding: 0.15rem 0 0.15rem 3rem;
   }
@@ -167,8 +133,13 @@
     margin-top: 0.4rem;
   }
 
-  .sup-item .ta-courses {
+  .sup-item + .supervision-intro {
+    margin-top: 1.6rem;
+  }
+
+  .ta-courses {
     font-size: 0.92rem;
+    color: var(--ink-muted);
   }
 
   /* ── Footer ─────────────────────────────── */
@@ -184,11 +155,10 @@
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 700px) {
     html { font-size: 16px; }
-    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; min-height: auto; }
-    .page-title { padding: 1.5rem 1.5rem 0.5rem; }
+    .page-card { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 2rem 1.5rem; min-height: auto; }
     nav .nav-inner { padding: 0.8rem 1.2rem; }
     nav .nav-links { gap: 1rem; }
-    nav .nav-links a { font-size: 0.74rem; }
+    nav .nav-links a { font-size: 0.82rem; }
   }
 </style>
 </head>
@@ -207,14 +177,14 @@
 
 <div class="page-card">
 
-  <!-- ═══ Adjunct Professor ═══ -->
+  <!-- ═══ Instructor ═══ -->
   <h2 class="section-divider">Instructor</h2>
 
-    <div class="teaching-item">
+  <div class="teaching-item">
     <div class="teaching-title"><span class="paper-number">2026</span>Quantitative Methods for International Markets</div>
     <div class="teaching-details">University of Verona · MSc in International Economics and Business</div>
   </div>
-  
+
   <div class="teaching-item">
     <div class="teaching-title"><span class="paper-number">2026</span>Microeconomics</div>
     <div class="teaching-details">Catholic University of Milan · BSc in Economics and Business Management</div>
@@ -235,29 +205,6 @@
     <div class="teaching-details">University of Verona · BSc in Economics and Accounting</div>
   </div>
 
-  <!-- ═══ Teaching Assistant ═══
-  <h2 class="section-divider">Teaching Assistant — University of Verona</h2>
-
-  <div class="ta-item">
-    <div class="ta-courses"><span class="paper-number">2022</span>Public Economics (BSc), Probability (PhD)</div>
-  </div>
-
-  <div class="ta-item">
-    <div class="ta-courses"><span class="paper-number">2021</span>Industrial Economics (BSc), Public Economics (BSc)</div>
-  </div>
-
-  <div class="ta-item">
-    <div class="ta-courses"><span class="paper-number">2020</span>Industrial Economics (BSc), Public Economics (BSc)</div>
-  </div>
-
-  <div class="ta-item">
-    <div class="ta-courses"><span class="paper-number">2019</span>Public Economics (BSc), Macroeconomics (BSc)</div>
-  </div>
-
-  <div class="ta-item">
-    <div class="ta-courses"><span class="paper-number">2018</span>Public Economics (BSc)</div>
-  </div>
- -->
   <!-- ═══ Thesis Supervision ═══ -->
   <h2 class="section-divider">MSc Thesis Supervision</h2>
 
@@ -271,7 +218,13 @@
     <div class="ta-courses"><span class="paper-number">2025</span>5 graduated</div>
   </div>
 
-</div>
+  <p class="supervision-intro">Nova School of Business and Economics</p>
+
+  <div class="sup-item">
+    <div class="ta-courses"><span class="paper-number">2026</span>2 ongoing</div>
+  </div>
+
+</div><!-- /page-card -->
 
 <footer>
   <p>
@@ -279,7 +232,7 @@
     NHEM Knowledge Center, Nova SBE · Campus de Carcavelos, Portugal
   </p>
 </footer>
- <script data-goatcounter="https://academicwebsite.goatcounter.com/count"
+<script data-goatcounter="https://academicwebsite.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
