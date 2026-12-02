@@ -12,6 +12,7 @@
     --ink: #1a1a1a;
     --ink-light: #3d3d3d;
     --ink-muted: #6e6e6e;
+    --ink-meta: #1a1a1a;      /* authors + links row */
     --bg: #f3f4f6;
     --bg-card: #ffffff;
     --bg-warm: #e5e8ec;
@@ -72,7 +73,6 @@
     border-radius: 10px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
     padding: 3rem 3rem 2.5rem;
-    min-height: calc(100vh - 8rem);
   }
 
   /* ── Section divider ────────────────────── */
@@ -108,16 +108,16 @@
   }
 
   .paper-title {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 500;
-    line-height: 1.4;
+    font-family: var(--sans);
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.45;
     margin-bottom: 0.15rem;
   }
 
   .paper-authors {
-    font-size: 0.92rem;
-    color: var(--ink-muted);
+    font-size: 0.88rem;
+    color: var(--ink-meta);
     margin-bottom: 0.1rem;
   }
 
@@ -135,7 +135,7 @@
     border: 1px solid transparent;
     font-family: var(--sans);
     white-space: nowrap;
-    vertical-align: 0.2em;
+    vertical-align: 0.08em;
   }
 
   .status-rr { background: transparent; border-color: var(--status-red); color: var(--status-red); }
@@ -143,14 +143,14 @@
 
   /* ── Links row + abstract ───────────────── */
   .paper-links {
-    margin-top: 0;
+    margin-top: 0.1rem;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
   }
 
-  .paper-links a { font-size: 0.88rem; font-weight: 500; text-decoration: none; }
-  .paper-links a:hover { text-decoration: underline; }
+  .paper-links a { font-size: 0.88rem; font-weight: 400; color: var(--ink-meta); text-decoration: none; }
+  .paper-links a:hover { color: var(--ink); text-decoration: underline; }
   .paper-links .sep { color: var(--rule); margin: 0 0.55rem; font-weight: 400; }
 
   .abstract-toggle {
@@ -160,15 +160,15 @@
     padding: 0;
     font-family: var(--sans);
     font-size: 0.88rem;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1;
-    color: var(--accent);
+    color: var(--ink-meta);
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
   }
 
-  .abstract-toggle:hover { color: var(--accent-hover); text-decoration: underline; }
+  .abstract-toggle:hover { color: var(--ink); text-decoration: underline; }
 
   .abstract-toggle .chevron {
     display: inline-block;
@@ -203,7 +203,7 @@
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 700px) {
     html { font-size: 16px; }
-    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; min-height: auto; }
+    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; }
     nav .nav-inner { padding: 0.8rem 1.2rem; }
     nav .nav-links { gap: 1rem; }
     nav .nav-links a { font-size: 0.82rem; }
@@ -248,8 +248,8 @@
   <h2 class="section-divider">Working Papers and Submitted Works</h2>
 
   <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[1]</span>Pricing Without Borders: Spillovers of External Reference Pricing in Pharmaceutical Regulation <span class="paper-status status-rr">R&amp;R · RAND Journal of Economics</span></div>
-    <div class="paper-authors">with Simona Gamba and Paolo Pertile</div>
+    <div class="paper-title"><span class="paper-number">[1]</span>Pricing Without Borders: Spillovers of External Reference Pricing in Pharmaceutical Regulation</div>
+    <div class="paper-authors">with Simona Gamba and Paolo Pertile <span class="paper-status status-rr">R&amp;R RAND Journal of Economics</span></div>
     <div class="paper-links">
       <button class="abstract-toggle" onclick="toggleAbstract('abs-erp', this)"><span class="chevron">▶</span> Abstract</button>
       <span class="sep">|</span>
@@ -265,8 +265,8 @@
   </div>
 
   <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[2]</span>Pricing Multi-Indication Drugs: Endogenous Patient Selection, Price Caps, and the Cost of Public Funds <span class="paper-status status-rr">R&amp;R · Journal of Health Economics</span></div>
-    <div class="paper-authors">with Pedro Pita Barros and Luís Sá</div>
+    <div class="paper-title"><span class="paper-number">[2]</span>Pricing Multi-Indication Drugs: Endogenous Patient Selection, Price Caps, and the Cost of Public Funds</div>
+    <div class="paper-authors">with Pedro Pita Barros and Luís Sá <span class="paper-status status-rr">R&amp;R Journal of Health Economics</span></div>
     <div class="paper-links">
       <button class="abstract-toggle" onclick="toggleAbstract('abs-multi', this)"><span class="chevron">▶</span> Abstract</button>
       <span class="sep">|</span>
@@ -284,8 +284,8 @@
   </div>
 
   <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[3]</span>Does Early Entry with Dynamic Pricing Work? <span class="paper-status status-review">Under review</span></div>
-    <div class="paper-authors">with Pedro Pita Barros and Luís Sá</div>
+    <div class="paper-title"><span class="paper-number">[3]</span>Does Early Entry with Dynamic Pricing Work?</div>
+    <div class="paper-authors">with Pedro Pita Barros and Luís Sá <span class="paper-status status-review">Under review</span></div>
     <div class="paper-links">
       <button class="abstract-toggle" onclick="toggleAbstract('abs-early', this)"><span class="chevron">▶</span> Abstract</button>
       <span class="sep">|</span>
