@@ -3,36 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research</title>
+<title>Research — Giovanni Righetti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #1a1a1a;
     --ink-light: #3d3d3d;
     --ink-muted: #6e6e6e;
-    --bg: #f5f1eb;
-    --bg-card: #ffffff;
+    --bg: #ffffff;            /* page background (was parchment) */
+    --bg-card: #f5f1eb;       /* content card (was white) */
     --bg-warm: #ece6db;
+    --card-border: #e7e0d4;
     --accent: #8b2500;
     --accent-hover: #a63000;
-    --teal: #2a6f6f;
     --rule: #d4cfc6;
     --serif: 'Newsreader', Georgia, serif;
     --sans: 'DM Sans', -apple-system, sans-serif;
     --max-w: 1320px;
   }
-  
-.paper-number {
-  display: inline-block;
-  width: 2rem;
-  margin-left: -2rem;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-  
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { font-size: 18px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 
@@ -49,43 +40,30 @@
   /* ── Nav ─────────────────────────────────── */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(245,241,235,0.95);
+    background: rgba(255,255,255,0.95);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--card-border);
   }
   nav .nav-inner {
     max-width: var(--max-w); margin: 0 auto; padding: 0.9rem 2.5rem;
     display: flex; justify-content: center; align-items: baseline;
   }
-  nav .nav-name { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-  nav .nav-name:hover { text-decoration: none; color: var(--accent); }
   nav .nav-links { display: flex; gap: 2rem; list-style: none; }
   nav .nav-links a {
-    font-size: 0.82rem; font-weight: 500; color: var(--ink-muted);
+    font-size: 0.94rem; font-weight: 500; color: var(--ink-muted);
     text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em;
   }
   nav .nav-links a:hover { color: var(--accent); text-decoration: none; }
   nav .nav-links a.active { color: var(--accent); }
 
-  /* ── Page title (on background) ─────────── */
-  .page-title {
-    max-width: var(--max-w);
-    margin: 1.5rem auto;
-    padding: 2rem 3rem 0.8rem;
-    font-family: var(--serif);
-    font-size: 2.4rem;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-
   /* ── Single page card ───────────────────── */
   .page-card {
     max-width: var(--max-w);
-   margin: 1.5rem auto; 
+    margin: 1.5rem auto;
     background: var(--bg-card);
+    border: 1px solid var(--card-border);
     border-radius: 10px;
     padding: 3rem 3rem 2.5rem;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
     min-height: calc(100vh - 8rem);
   }
 
@@ -103,14 +81,23 @@
   .section-divider:first-of-type { margin-top: 0; }
 
   /* ── Paper item ─────────────────────────── */
-  .paper-item {
+  .paper-item,
+  .wip-item {
     padding: 0.2rem 0 0.2rem 2rem;
   }
 
-.paper-item + .paper-item {
-  margin-top: 1rem;
-  padding-top: 0;
-}
+  .paper-item + .paper-item { margin-top: 1rem; }
+  .wip-item + .wip-item { margin-top: 0.8rem; }
+
+  .paper-number {
+    display: inline-block;
+    width: 2rem;
+    margin-left: -2rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
 
   .paper-title {
     font-family: var(--serif);
@@ -126,43 +113,53 @@
     margin-bottom: 0.1rem;
   }
 
-  .paper-venue {
-    font-size: 0.88rem;
-    font-style: italic;
-    color: var(--ink-muted);
-    margin-bottom: 0.1rem;
+  /* ── Status badges ──────────────────────── */
+  .paper-status {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    padding: 0.1rem 0.6rem;
+    margin-left: 1.8rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    white-space: nowrap;
+    vertical-align: 0.2em;
   }
 
-  /* ── Abstract row ───────────────────────── */
-  .abstract-row {
+  .status-rr { background: transparent; border-color: var(--accent); color: var(--accent); }
+  .status-review { background: transparent; border-color: #b3ab9d; color: #5c5850; }
+
+  /* ── Links row + abstract ───────────────── */
+  .paper-links {
+    margin-top: 0;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.1rem;
+    flex-wrap: wrap;
   }
 
+  .paper-links a { font-size: 0.88rem; font-weight: 500; }
+  .paper-links .sep { color: var(--rule); margin: 0 0.55rem; font-weight: 400; }
+
   .abstract-toggle {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ink-muted);
     background: none;
     border: none;
     cursor: pointer;
     padding: 0;
     font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent);
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
   }
-.paper-links .abstract-toggle {
-  color: var(--accent);
-  font-size: 0.88rem;
-  font-weight: 500;
-  vertical-align: baseline;
-  line-height: 1;
-}
-  
-  .abstract-toggle:hover { color: var(--ink); }
+
+  .abstract-toggle:hover { color: var(--accent-hover); text-decoration: underline; }
 
   .abstract-toggle .chevron {
     display: inline-block;
@@ -170,22 +167,7 @@
     transition: transform 0.2s;
   }
 
-  .abstract-toggle.open .chevron {
-    transform: rotate(90deg);
-  }
-
-  .paper-status {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0;
-    margin-left: 0.8rem;
-  }
-
-  .status-review { background: none; color: #e65100; }
-  .status-submitted { background: none; color: #e65100; }
+  .abstract-toggle.open .chevron { transform: rotate(90deg); }
 
   .paper-abstract {
     font-size: 0.95rem;
@@ -198,33 +180,6 @@
   }
 
   .paper-abstract.open { display: block; }
-
-  .paper-links {
-    margin-top: 0;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .paper-links a { font-size: 0.88rem; font-weight: 500; }
-  .paper-links .sep { color: var(--rule); margin: 0 0.55rem; font-weight: 400; }
-
-  .paper-media {
-    font-size: 0.85rem;
-    color: var(--ink-muted);
-    margin-top: 0.3rem;
-  }
-
-  /* ── WIP items ──────────────────────────── */
-  .wip-item {
-    padding: 0.2rem 0 0.2rem 2rem;
-  }
-
-.wip-item + .wip-item {
-  margin-top: 0.8rem;
-  padding-top: 0;
-}
-  .wip-item .paper-title { font-size: 1.15rem; }
 
   /* ── Footer ─────────────────────────────── */
   footer {
@@ -239,11 +194,11 @@
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 700px) {
     html { font-size: 16px; }
-    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; min-height: auto; }
-    .page-title { padding: 1.5rem 1.5rem 0.5rem; }
+    .page-card { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 2rem 1.5rem; min-height: auto; }
     nav .nav-inner { padding: 0.8rem 1.2rem; }
     nav .nav-links { gap: 1rem; }
-    nav .nav-links a { font-size: 0.74rem; }
+    nav .nav-links a { font-size: 0.82rem; }
+    .paper-status { margin-left: 0; margin-top: 0.2rem; }
   }
 </style>
 </head>
@@ -255,26 +210,25 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="research.html" class="active">Research</a></li>
       <li><a href="teaching.html">Teaching</a></li>
-       <li><a href="CV_Nov2026.pdf" target="_blank" data-goatcounter-click="cv-download" data-goatcounter-title="CV download">CV</a></li>
+      <li><a href="CV_Nov2026.pdf" target="_blank" data-goatcounter-click="cv-download" data-goatcounter-title="CV download">CV</a></li>
     </ul>
   </div>
 </nav>
-
 
 <div class="page-card">
 
   <!-- ═══ Publications ═══ -->
   <h2 class="section-divider">Publications</h2>
 
-   <div class="paper-item">
+  <div class="paper-item">
     <div class="paper-title"><span class="paper-number">[1]</span>The Impact of Health Technology Assessment on Pharmaceutical Prices: Evidence from Germany</div>
-    <div class="paper-authors" style="color: #6b6b6b; font-weight: 400;">Righetti G. (2026). <em>European Journal of Health Economics.</em></div>
+    <div class="paper-authors">Righetti G. (2026). <em>European Journal of Health Economics.</em></div>
     <div class="paper-links">
-       <button class="abstract-toggle" onclick="toggleAbstract('abs-amnog', this)" style="color: var(--accent); font-size: 0.88rem;"><span class="chevron">▶</span> Abstract</button>
-          <span class="sep">|</span>
+      <button class="abstract-toggle" onclick="toggleAbstract('abs-amnog', this)"><span class="chevron">▶</span> Abstract</button>
+      <span class="sep">|</span>
       <a href="https://doi.org/10.1007/s10198-026-01924-5" target="_blank">DOI</a>
       <span class="sep">|</span>
-      <a href="https://www.linkedin.com/posts/italian-health-economics-association_aies2025-activity-7405015302750814208-tjIX?utm_source=share&utm_medium=member_desktop&rcm=ACoAAClnEwgBfTN4OlM-PYrRYcrtoFaEDCcLkVM" target="_blank">AIES Young Researchers Prize</a>
+      <a href="https://www.linkedin.com/posts/italian-health-economics-association_aies2025-activity-7405015302750814208-tjIX?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAClnEwgBfTN4OlM-PYrRYcrtoFaEDCcLkVM" target="_blank">AIES Young Researchers Prize</a>
     </div>
     <p class="paper-abstract" id="abs-amnog">
       In years of growing pharmaceutical expenditures, many European countries have adopted Health Technology Assessment (HTA) frameworks to align drug prices with clinical value. Germany's 2011 AMNOG reform introduced mandatory price negotiations for new medicines, based on their added therapeutic benefit. This paper estimates the causal impact of AMNOG on anticancer drug prices using a triple-difference approach and a panel of 77 drugs launched between 2007 and 2017 across 24 OECD countries. The reform led to a 15.8% reduction in post-negotiation prices in Germany, and there is no evidence that manufacturers raised launch prices strategically in anticipation of future negotiated reductions. These findings confirm the effectiveness of HTA-based pricing mechanisms and contribute to ongoing policy discussions on sustainable pharmaceutical pricing in Europe.
@@ -285,10 +239,10 @@
   <h2 class="section-divider">Working Papers and Submitted Works</h2>
 
   <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[1]</span>Pricing Without Borders: Spillovers of External Reference Pricing in Pharmaceutical Regulation</div>
-    <div class="paper-authors">with Simona Gamba and Paolo Pertile  <span class="paper-status status-review">R&R at RAND Journal of Economics</span> </div>
+    <div class="paper-title"><span class="paper-number">[1]</span>Pricing Without Borders: Spillovers of External Reference Pricing in Pharmaceutical Regulation <span class="paper-status status-rr">R&amp;R · RAND Journal of Economics</span></div>
+    <div class="paper-authors">with Simona Gamba and Paolo Pertile</div>
     <div class="paper-links">
-       <button class="abstract-toggle" onclick="toggleAbstract('abs-erp', this)"><span class="chevron">▶</span> Abstract</button>
+      <button class="abstract-toggle" onclick="toggleAbstract('abs-erp', this)"><span class="chevron">▶</span> Abstract</button>
       <span class="sep">|</span>
       <a href="http://dx.doi.org/10.2139/ssrn.5381635" target="_blank">SSRN</a>
       <span class="sep">|</span>
@@ -296,31 +250,14 @@
       <span class="sep">|</span>
       <a href="https://www.novasbe.unl.pt/Portals/0/Files/Social%20Equity%20Initiative/2026/11_Regulacao_Farmaceutica_em_Contexto_Internacional_Implica.pdf" target="_blank">Nova SBE Policy Brief</a>
     </div>
-   <p class="paper-abstract" id="abs-erp">
+    <p class="paper-abstract" id="abs-erp">
       Many countries use external reference pricing (ERP), linking domestic drug prices to foreign benchmarks. We show theoretically that strategic firm responses to ERP can create cross-country spillovers with unintended consequences. Exploiting the introduction of ERP in Germany in 2011 in a difference-in-differences design, we find that this policy caused a 6.6% price increase in reference countries relative to non-reference markets. Results are robust across specifications, including an approach that accounts for confidential discounts.
     </p>
   </div>
 
-<div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[2]</span>On the Long-Term Effect of Most Favored Nation Drug Pricing</div>
-    <div class="paper-authors">with Pedro Pita Barros and Luís Sá </div>
-    <div class="paper-links">
-      <button class="abstract-toggle" onclick="toggleAbstract('abs-mfn', this)"><span class="chevron">▶</span> Abstract</button>
-      <span class="sep">|</span>
-      <a href="http://dx.doi.org/10.2139/ssrn.6373278" target="_blank">SSRN</a>  
-      <span class="sep">|</span> 
-      <a href="https://www.healthaffairs.org/content/forefront/most-favored-nation-drug-pricing-anchoring-moving-target" target="_blank">Health Affairs Forefront</a>
-      <span class="sep">|</span> 
-      <a href="https://healthnews.pt/2026/04/21/precos-mfn-dos-medicamentos-uma-politica-americana-uma-fatura-europeia/" target="_blank">HealthNews</a>
-    </div>
-    <p class="paper-abstract" id="abs-mfn">
-      "Most Favored Nation" drug pricing restricts patient access in reference countries, even when patients face no out-of-pocket costs. We show that manufacturers narrow covered patient populations to raise measured therapeutic benefit and the benchmark price, operating through coverage determination rather than cost-sharing. Calibrating to U.S.-OECD price differentials, MFN pricing yields 7.1% higher global therapeutic benefit but 17.8% lower manufacturer revenue. If the reference country renegotiates its pricing rule, both therapeutic benefit and revenue increase — but the reference country's health plan bears most of the cost.
-    </p>
-  </div>
-
   <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[3]</span>Pricing Multi-Indication Drugs: Endogenous Patient Selection, Price Caps, and the Cost of Public Funds</div>
-    <div class="paper-authors">with Pedro Pita Barros and Luís Sá <span class="paper-status status-submitted">Submitted</span></div>
+    <div class="paper-title"><span class="paper-number">[2]</span>Pricing Multi-Indication Drugs: Endogenous Patient Selection, Price Caps, and the Cost of Public Funds <span class="paper-status status-rr">R&amp;R · Journal of Health Economics</span></div>
+    <div class="paper-authors">with Pedro Pita Barros and Luís Sá</div>
     <div class="paper-links">
       <button class="abstract-toggle" onclick="toggleAbstract('abs-multi', this)"><span class="chevron">▶</span> Abstract</button>
       <span class="sep">|</span>
@@ -333,75 +270,56 @@
       <a href="netfarma.pdf" target="_blank">Marketing Farmacêutico</a>
     </div>
     <p class="paper-abstract" id="abs-multi">
-Drugs approved for multiple indications are increasingly common, are typically financed by taxes or mandatory contributions, and deliver incremental value—the health gain over the existing standard of care plus the expenditure it displaces—that varies across indications and across patients within each one. We model a manufacturer and a health plan bargaining over prices and the patients covered within each approved indication, and characterize the pricing mechanisms that induce the coverage that maximizes total incremental value across indications. A single property delivers it: manufacturer profits equal a fixed share of total incremental value for all covered patient populations. Indication-based pricing, two-part tariffs, and one uniform price satisfy it, the latter with weights that are uniquely the covered population shares; weights fixed in advance fail to maximize total incremental value. The outcome is invariant to who controls coverage: manufacturer, health plan, or shared. When regulation blocks upward price adjustment, coverage is distorted under indication-based and uniform pricing alike, yielding over-inclusion in entering indications and anticipatory narrowing of earlier launches (the narrow-first launch strategies). With costly public funds and an on-patent standard of care, the fiscally optimal coverage exceeds that which maximizes total incremental value whenever the marginal cost of public funds is sufficiently high. In this case, price-capped coverage can strictly dominate the coverage that maximizes total incremental value: the over-inclusion that price caps induce is movement toward the fiscal optimum.    </p>
-  </div>
-
-    <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[4]</span>Does Early Entry with Dynamic Pricing Work?</div>
-    <div class="paper-authors">with Pedro Pita Barros and Luís Sá <span class="paper-status status-submitted">Submitted</span></div>
-    <div class="paper-links">
-      <button class="abstract-toggle" onclick="toggleAbstract('abs-early', this)"><span class="chevron">▶</span> Abstract</button>
-        <span class="sep">|</span>
-      <a href="http://dx.doi.org/10.2139/ssrn.7478739" target="_blank">SSRN</a>
-    </div>
-    <p class="paper-abstract" id="abs-early">
-Under standard entry, a pharmaceutical product reaches the market only once health technology assessment (HTA) is completed; under early entry, it enters immediately after regulatory approval (typically by the FDA or EMA) at a discounted price that is later adjusted once HTA concludes (conditional pricing approach). We develop a two-period model that characterizes when early entry schemes dominate standard entry regimes, and identify three failures that can undermine this dominance. First, imperfect commitment by either the payer or the manufacturer narrows the static conditions under which early entry dominates.  Second, the absence of formal HTA during the early entry period allows manufacturers to act as unrestricted monopolists, inflating the list price and neutralizing the discount entirely. Third, when commitment is the outcome of a repeated relationship, a larger discount raises the manufacturer's short-run gain from deviating, so that a discount large enough to make early entry attractive can be too large for cooperation. These three failures point in a common direction: the discount, the policy lever for adjusting dynamic pricing, is at best ineffective and at worst counterproductive, unless the initial list price is capped at a level the payer can verify before assessment.     </p> 
-    </div>
-
-  <!-- ═══ Policy Work ═══ -->
-  <!--
-  <h2 class="section-divider">Policy Work</h2>
-    <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[1]</span>Most Favored Nation Drug Pricing: Anchoring to a Moving Target</div>
-    <div class="paper-authors">P.P. Barros, G. Righetti, and L. Sá (2026). <em>Health Affairs Forefront,</em> 6 May 2026.</div>
+      Drugs approved for multiple indications are increasingly common, are typically financed by taxes or mandatory contributions, and deliver incremental value—the health gain over the existing standard of care plus the expenditure it displaces—that varies across indications and across patients within each one. We model a manufacturer and a health plan bargaining over prices and the patients covered within each approved indication, and characterize the pricing mechanisms that induce the coverage that maximizes total incremental value across indications. A single property delivers it: manufacturer profits equal a fixed share of total incremental value for all covered patient populations. Indication-based pricing, two-part tariffs, and one uniform price satisfy it, the latter with weights that are uniquely the covered population shares; weights fixed in advance fail to maximize total incremental value. The outcome is invariant to who controls coverage: manufacturer, health plan, or shared. When regulation blocks upward price adjustment, coverage is distorted under indication-based and uniform pricing alike, yielding over-inclusion in entering indications and anticipatory narrowing of earlier launches (the narrow-first launch strategies). With costly public funds and an on-patent standard of care, the fiscally optimal coverage exceeds that which maximizes total incremental value whenever the marginal cost of public funds is sufficiently high. In this case, price-capped coverage can strictly dominate the coverage that maximizes total incremental value: the over-inclusion that price caps induce is movement toward the fiscal optimum.
+    </p>
   </div>
 
   <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[2]</span>Regulação Farmacêutica em Contexto Internacional: Implicações para o SNS</div>
-    <div class="paper-authors">Righetti G. (2026). <em>Nova SBE, Social Equity Initiative</em></div>
+    <div class="paper-title"><span class="paper-number">[3]</span>Does Early Entry with Dynamic Pricing Work? <span class="paper-status status-review">Under review</span></div>
+    <div class="paper-authors">with Pedro Pita Barros and Luís Sá</div>
     <div class="paper-links">
-      <a href="https://www.novasbe.unl.pt/Portals/0/Files/Social%20Equity%20Initiative/2026/11_Regulacao_Farmaceutica_em_Contexto_Internacional_Implica.pdf" target="_blank">PDF</a>
+      <button class="abstract-toggle" onclick="toggleAbstract('abs-early', this)"><span class="chevron">▶</span> Abstract</button>
       <span class="sep">|</span>
-      <a href="https://www.cmjornal.pt/sociedade/detalhe/portugal-deve-diversificar-instrumentos-de-definicao-dos-precos-dos-medicamentos" target="_blank">Correio da Manhã</a>
-      <span class="sep">|</span>
-      <a href="https://rr.pt/noticia/pais/2026/02/19/portugal-deve-diversificar-instrumentos-de-definicao-dos-precos-dos-medicamentos-diz-estudo/460052/.pdf" target="_blank">Rádio Renascença</a>
-      <span class="sep">|</span>
-      <a href="https://jornaleconomico.sapo.pt/noticias/interdependencias-entre-paises-condicionam-precos-e-acesso-a-medicamentos-em-portugal/" target="_blank">Jornal Económico</a>
-      <span class="sep">|</span>
-      <a href="https://sapo.pt/artigo/portugal-deve-diversificar-instrumentos-de-definicao-dos-precos-dos-medicamentos-estudo-6996ebf74c6a0667186e4545" target="_blank">Sapo</a>
+      <a href="http://dx.doi.org/10.2139/ssrn.7478739" target="_blank">SSRN</a>
     </div>
+    <p class="paper-abstract" id="abs-early">
+      Under standard entry, a pharmaceutical product reaches the market only once health technology assessment (HTA) is completed; under early entry, it enters immediately after regulatory approval (typically by the FDA or EMA) at a discounted price that is later adjusted once HTA concludes (conditional pricing approach). We develop a two-period model that characterizes when early entry schemes dominate standard entry regimes, and identify three failures that can undermine this dominance. First, imperfect commitment by either the payer or the manufacturer narrows the static conditions under which early entry dominates. Second, the absence of formal HTA during the early entry period allows manufacturers to act as unrestricted monopolists, inflating the list price and neutralizing the discount entirely. Third, when commitment is the outcome of a repeated relationship, a larger discount raises the manufacturer's short-run gain from deviating, so that a discount large enough to make early entry attractive can be too large for cooperation. These three failures point in a common direction: the discount, the policy lever for adjusting dynamic pricing, is at best ineffective and at worst counterproductive, unless the initial list price is capped at a level the payer can verify before assessment.
+    </p>
   </div>
 
-    <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[3]</span>O Puzzle dos Medicamentos Multi-Indicação: Como Definir o Preço de um Fármaco que Trata 42 Indicações?</div>
-    <div class="paper-authors">Righetti G. (2026). <em>Marketing Farmacêutico.</em> 142, Jan–Feb, p. 20. </div>
-       <div class="paper-links">
-      <a href="netfarma.pdf" target="_blank">PDF</a>
+  <div class="paper-item">
+    <div class="paper-title"><span class="paper-number">[4]</span>On the Long-Term Effect of Most Favored Nation Drug Pricing</div>
+    <div class="paper-authors">with Pedro Pita Barros and Luís Sá</div>
+    <div class="paper-links">
+      <button class="abstract-toggle" onclick="toggleAbstract('abs-mfn', this)"><span class="chevron">▶</span> Abstract</button>
+      <span class="sep">|</span>
+      <a href="http://dx.doi.org/10.2139/ssrn.6373278" target="_blank">SSRN</a>
+      <span class="sep">|</span>
+      <a href="https://www.healthaffairs.org/content/forefront/most-favored-nation-drug-pricing-anchoring-moving-target" target="_blank">Health Affairs Forefront</a>
+      <span class="sep">|</span>
+      <a href="https://healthnews.pt/2026/04/21/precos-mfn-dos-medicamentos-uma-politica-americana-uma-fatura-europeia/" target="_blank">HealthNews</a>
+    </div>
+    <p class="paper-abstract" id="abs-mfn">
+      "Most Favored Nation" drug pricing restricts patient access in reference countries, even when patients face no out-of-pocket costs. We show that manufacturers narrow covered patient populations to raise measured therapeutic benefit and the benchmark price, operating through coverage determination rather than cost-sharing. Calibrating to U.S.-OECD price differentials, MFN pricing yields 7.1% higher global therapeutic benefit but 17.8% lower manufacturer revenue. If the reference country renegotiates its pricing rule, both therapeutic benefit and revenue increase — but the reference country's health plan bears most of the cost.
+    </p>
   </div>
-      </div>
-          <div class="paper-item">
-    <div class="paper-title"><span class="paper-number">[4]</span>Preços MFN dos Medicamentos: uma Política Americana, uma Fatura Europeia</div>
-    <div class="paper-authors">Righetti G. (2026). <em>HealthNews.</em> </div>
-  </div>
--->
-
 
   <!-- ═══ Work in Progress ═══ -->
   <h2 class="section-divider">Work in Progress</h2>
 
   <div class="wip-item">
     <div class="paper-title"><span class="paper-number">[1]</span>Escaping the ERP Trap: Confidential Discounts and Launch Delays under External Reference Pricing</div>
-    <div class="paper-authors">with P. Pertile. Presented at: SIEP, PET, EuHEA PhD, EHEW, University of Verona</div>
+    <div class="paper-authors">with P. Pertile. Presented at: SIEP, PET, EuHEA PhD, EHEW, University of Verona. Accepted at AIES 2026.</div>
   </div>
 
   <div class="wip-item">
     <div class="paper-title"><span class="paper-number">[2]</span>Mind the Gap: Toward an Equity-Conscious Pricing System for Multi-Indication Drugs</div>
-    <div class="paper-authors">with P.P. Barros, B. Haon, L. Rochaix, and L. Sá. Presented at: APES CNES, NHEM seminar.</div>
+    <div class="paper-authors">with P.P. Barros, B. Haon, L. Rochaix, and L. Sá. Presented at: APES CNES, EHEW, NHEM seminar.</div>
   </div>
 
   <div class="wip-item">
     <div class="paper-title"><span class="paper-number">[3]</span>HTA Incentives and Clinical-Trial Eligibility Restrictions</div>
-    <div class="paper-authors">with A. Gentilini, C. Santos, M. Miraldo, P.P. Barros, and L. Sá. Presented at: Hospinnomics, 1st Iberian Early-Career Research Meeting. Accepted at EuHEA and AEHESG.</div>
+    <div class="paper-authors">with A. Gentilini, C. Santos, M. Miraldo, P.P. Barros, and L. Sá. Presented at: Hospinnomics, 1st Iberian Early-Career Research Meeting, AEHESG, EuHEA 2026.</div>
   </div>
 
   <div class="wip-item">
@@ -411,10 +329,10 @@ Under standard entry, a pharmaceutical product reaches the market only once heal
 
   <div class="wip-item">
     <div class="paper-title"><span class="paper-number">[5]</span>The Price of Choice: How Private Hospital Access Shapes Out-of-Pocket Spending</div>
-    <div class="paper-authors">with P. Bertoli and C. Fertonani. Accepted at EuHEA PhD Conference.</div>
+    <div class="paper-authors">with P. Bertoli and C. Fertonani. Presented at: EuHEA PhD Conference 2026.</div>
   </div>
 
-</div>
+</div><!-- /page-card -->
 
 <footer>
   <p>
@@ -430,7 +348,7 @@ function toggleAbstract(id, btn) {
   btn.classList.toggle('open');
 }
 </script>
- <script data-goatcounter="https://academicwebsite.goatcounter.com/count"
+<script data-goatcounter="https://academicwebsite.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
