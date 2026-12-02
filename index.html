@@ -92,7 +92,6 @@
     border-radius: 10px;
     box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
     padding: 3rem 3rem 2.5rem;
-    min-height: calc(100vh - 5rem);
   }
 
   /* ── Hero ────────────────────────────────── */
@@ -128,13 +127,13 @@
 
   .hero-subtitle {
     font-size: 0.95rem;
-    color: var(--ink-muted);
+    color: var(--ink);
     margin-bottom: 1.1rem;
   }
 
   .hero-bio {
     font-size: 0.96rem;
-    color: var(--ink-light);
+    color: var(--ink);
     line-height: 1.75;
   }
 
@@ -147,7 +146,7 @@
 
   .hero-links a {
     font-size: 0.88rem;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--accent);
     display: inline-flex;
     align-items: center;
@@ -178,7 +177,7 @@
 
   .news-list li {
     font-size: 0.95rem;
-    color: var(--ink-light);
+    color: var(--ink);
     line-height: 1.65;
     padding: 0.35rem 0;
   }
@@ -201,7 +200,7 @@
   /* ── Responsive ─────────────────────────── */
   @media (max-width: 700px) {
     html { font-size: 16px; }
-    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; min-height: auto; }
+    .page-card { margin: 0; border-radius: 0; padding: 2rem 1.5rem; }
     .hero-grid { grid-template-columns: 1fr; gap: 1.2rem; }
     .hero-photo { width: 130px; height: auto; max-height: none; min-height: auto; }
     .hero-text h1 { font-size: 1.8rem; }
