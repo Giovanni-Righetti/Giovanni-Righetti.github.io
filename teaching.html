@@ -108,6 +108,11 @@
     padding-top: 0;
   }
 
+  /* second course in the same year: no year label, sits closer */
+  .teaching-item + .teaching-item.same-year {
+    margin-top: 0.45rem;
+  }
+
   .teaching-title {
     font-family: var(--sans);
     font-size: 1.08rem;
@@ -192,8 +197,8 @@
     <div class="teaching-details">University of Verona · MSc in International Economics and Business</div>
   </div>
 
-  <div class="teaching-item">
-    <div class="teaching-title"><span class="paper-number"> </span>Microeconomics</div>
+  <div class="teaching-item same-year">
+    <div class="teaching-title">Microeconomics</div>
     <div class="teaching-details">Catholic University of Milan · BSc in Economics and Business Management</div>
   </div>
 
@@ -207,8 +212,8 @@
     <div class="teaching-details">University of Verona · MSc in Management and Business Strategy</div>
   </div>
 
-  <div class="teaching-item">
-    <div class="teaching-title"><span class="paper-number"> </span>Microeconomics</div>
+  <div class="teaching-item same-year">
+    <div class="teaching-title">Microeconomics</div>
     <div class="teaching-details">University of Verona · BSc in Economics and Accounting</div>
   </div>
 
